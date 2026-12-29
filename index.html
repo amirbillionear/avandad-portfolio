@@ -10,9 +10,9 @@
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="preload" href="/fonts/PeydaWeb-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/RokhFaNum-Light.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/RokhFaNum-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./public/fonts/PeydaWeb-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./public/fonts/RokhFaNum-Light.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./public/fonts/RokhFaNum-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preconnect" href="https://images.higgs.ai" crossorigin>
   <link rel="preconnect" href="https://d8j0ntlcm91z4.cloudfront.net" crossorigin>
   <link rel="preconnect" href="https://unpkg.com" crossorigin>
@@ -34,21 +34,21 @@
 
   <style>
     /* PeydaWeb — Clean architectural geometric sans for body, nav & metadata */
-    @font-face { font-family: 'Peyda'; font-style: normal; font-weight: 300; font-display: swap; src: url('/fonts/PeydaWeb-Light.woff2') format('woff2'); }
-    @font-face { font-family: 'Peyda'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/PeydaWeb-Regular.woff2') format('woff2'); }
-    @font-face { font-family: 'Peyda'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/PeydaWeb-Medium.woff2') format('woff2'); }
-    @font-face { font-family: 'Peyda'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/PeydaWeb-SemiBold.woff2') format('woff2'); }
-    @font-face { font-family: 'Peyda'; font-style: normal; font-weight: 700; font-display: swap; src: url('/fonts/PeydaWeb-Bold.woff2') format('woff2'); }
+    @font-face { font-family: 'Peyda'; font-style: normal; font-weight: 300; font-display: swap; src: url('./public/fonts/PeydaWeb-Light.woff2') format('woff2'); }
+    @font-face { font-family: 'Peyda'; font-style: normal; font-weight: 400; font-display: swap; src: url('./public/fonts/PeydaWeb-Regular.woff2') format('woff2'); }
+    @font-face { font-family: 'Peyda'; font-style: normal; font-weight: 500; font-display: swap; src: url('./public/fonts/PeydaWeb-Medium.woff2') format('woff2'); }
+    @font-face { font-family: 'Peyda'; font-style: normal; font-weight: 600; font-display: swap; src: url('./public/fonts/PeydaWeb-SemiBold.woff2') format('woff2'); }
+    @font-face { font-family: 'Peyda'; font-style: normal; font-weight: 700; font-display: swap; src: url('./public/fonts/PeydaWeb-Bold.woff2') format('woff2'); }
 
     /* RokhFaNum — Sculptural architectural display face */
-    @font-face { font-family: 'Rokh'; font-style: normal; font-weight: 300; font-display: swap; src: url('/fonts/RokhFaNum-Light.woff2') format('woff2'); }
-    @font-face { font-family: 'Rokh'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/RokhFaNum-Regular.woff2') format('woff2'); }
-    @font-face { font-family: 'Rokh'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/RokhFaNum-Medium.woff2') format('woff2'); }
-    @font-face { font-family: 'Rokh'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/RokhFaNum-SemiBold.woff2') format('woff2'); }
-    @font-face { font-family: 'Rokh'; font-style: normal; font-weight: 700; font-display: swap; src: url('/fonts/RokhFaNum-Bold.woff2') format('woff2'); }
+    @font-face { font-family: 'Rokh'; font-style: normal; font-weight: 300; font-display: swap; src: url('./public/fonts/RokhFaNum-Light.woff2') format('woff2'); }
+    @font-face { font-family: 'Rokh'; font-style: normal; font-weight: 400; font-display: swap; src: url('./public/fonts/RokhFaNum-Regular.woff2') format('woff2'); }
+    @font-face { font-family: 'Rokh'; font-style: normal; font-weight: 500; font-display: swap; src: url('./public/fonts/RokhFaNum-Medium.woff2') format('woff2'); }
+    @font-face { font-family: 'Rokh'; font-style: normal; font-weight: 600; font-display: swap; src: url('./public/fonts/RokhFaNum-SemiBold.woff2') format('woff2'); }
+    @font-face { font-family: 'Rokh'; font-style: normal; font-weight: 700; font-display: swap; src: url('./public/fonts/RokhFaNum-Bold.woff2') format('woff2'); }
 
     /* Pinar-VF — Editorial accent display face */
-    @font-face { font-family: 'Pinar'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('/fonts/Pinar-VF.woff2') format('woff2'); }
+    @font-face { font-family: 'Pinar'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('./public/fonts/Pinar-VF.woff2') format('woff2'); }
 
     /* Vazirmatn fallback for extended punctuation/arrows */
     @font-face {
@@ -56,7 +56,7 @@
       font-style: normal;
       font-weight: 100 900;
       font-display: swap;
-      src: url('/fonts/vazirmatn-arabic.woff2') format('woff2');
+      src: url('./public/fonts/vazirmatn-arabic.woff2') format('woff2');
       unicode-range: U+0600-06FF, U+200C-200E, U+2010-2011;
     }
     @font-face {
@@ -64,7 +64,7 @@
       font-style: normal;
       font-weight: 100 900;
       font-display: swap;
-      src: url('/fonts/vazirmatn-latin.woff2') format('woff2');
+      src: url('./public/fonts/vazirmatn-latin.woff2') format('woff2');
       unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2190-2193;
     }
 
@@ -94,7 +94,8 @@
       letter-spacing: 0;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
-      overflow-x: hidden;
+      /* Keep the viewport as the scroll container for sticky sections. */
+      overflow-x: clip;
     }
 
     h1, h2, h3, .slide .val, #proof .stat b, #band .st b {
@@ -850,6 +851,33 @@
     }
 
     /* Reduced motion */
+    @media (max-width: 820px) {
+      .slide .more { font-size: 13px; }
+    }
+    @media (max-width: 820px) and (max-height: 700px) {
+      .slide .txt { top: 64px; }
+      .slide h3 { font-size: 24px; margin: 4px 0 6px; }
+      .slide .val { font-size: 19px; margin: 4px 0; }
+      .slide p { line-height: 1.6; }
+      .slide .more { margin-top: 6px; }
+      .slide .card { height: 32vh; bottom: 3vh; }
+    }
+    @media (max-width: 430px) {
+      nav.pill {
+        width: calc(100% - 16px);
+        justify-content: space-between;
+        gap: 0;
+        padding-inline: 8px 4px;
+      }
+      nav.pill .mark, nav.pill a.quote { margin-inline: 0; }
+      nav.pill a.nl { padding-inline: 3px; }
+      nav.pill a.quote { padding-inline: 8px; }
+    }
+    @media (max-width: 360px) {
+      nav.pill .mark svg { display: none; }
+      nav.pill a.nl { padding-inline: 2px; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .ch, .fadeup, .ln > span {
         opacity: 1 !important;
