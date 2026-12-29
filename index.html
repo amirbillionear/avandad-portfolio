@@ -94,8 +94,15 @@
       letter-spacing: 0;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
-      /* Keep the viewport as the scroll container for sticky sections. */
-      overflow-x: clip;
+    }
+
+    /* Only clip the viewport. The body must never become a scroll container. */
+    html { overflow-x: clip; }
+    body { overflow: visible; }
+    .scroll-pin-fallback {
+      position: relative !important;
+      top: 0 !important;
+      transform: translate3d(0, var(--pin-shift, 0px), 0);
     }
 
     h1, h2, h3, .slide .val, #proof .stat b, #band .st b {
@@ -1351,6 +1358,44 @@
     const unrevealed = new Set();
     const unrevealedTops = new Map();
 
+    // Keep native sticky unless it actually drifts out of the viewport.
+    let pins = [];
+    function measurePins() {
+      for (const {node} of pins) {
+        node.classList.remove('scroll-pin-fallback');
+        node.style.removeProperty('--pin-shift');
+      }
+      const processPin = matchMedia('(max-width: 820px), (orientation: portrait)').matches
+        ? '.pcol' : '.pcard';
+      pins = ['#hero .stick', '#gallery .stick', processPin].map(selector => {
+        const node = document.querySelector(selector);
+        const box = node.parentElement;
+        const inset = parseFloat(getComputedStyle(node).top) || 0;
+        const start = box.getBoundingClientRect().top + window.scrollY - inset;
+        const span = box.clientHeight - node.offsetHeight - parseFloat(getComputedStyle(box).paddingBottom);
+        return {node, start, span: Math.max(0, span), inset, fallback: false};
+      });
+      syncPins(window.scrollY);
+    }
+
+    function syncPins(y) {
+      for (const pin of pins) {
+        const {node, start, span, inset} = pin;
+        const offset = y - start;
+        if (!pin.fallback) {
+          if (offset <= 1 || offset >= span) continue;
+          if (Math.abs(node.getBoundingClientRect().top - inset) <= 1) continue;
+          pin.fallback = true;
+          node.classList.add('scroll-pin-fallback');
+        }
+        const shift = clamp(offset, 0, span);
+        if (shift !== pin.shift) {
+          node.style.setProperty('--pin-shift', shift + 'px');
+          pin.shift = shift;
+        }
+      }
+    }
+
     function measureLayout() {
       const sy = window.scrollY;
       L.vw = window.innerWidth;
@@ -1392,6 +1437,7 @@
         unrevealedTops.set(el, el.getBoundingClientRect().top + sy);
       }
 
+      measurePins();
       updateSheets(false);
     }
 
@@ -2326,8 +2372,9 @@
     function loop(now) {
       if (!document.hidden) {
         try { if (lenis) lenis.raf(now); } catch (_) {}
-        const sy = (lenis && typeof lenis.scroll === 'number') ? lenis.scroll : window.scrollY;
+        const sy = window.scrollY;
         const scrolled = sy !== lastSy;
+        if (scrolled) syncPins(sy);
         const heroAnimating = scrolled || heroDirty || Math.abs(tShow - tGoal) > 0.002;
         if (heroAnimating) {
           heroDirty = false;
